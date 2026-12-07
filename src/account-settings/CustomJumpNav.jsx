@@ -117,7 +117,7 @@ export const CustomJumpNav = ({
       <li key={sectionId}>
         <Button
           variant={isActive ? 'primary' : 'tertiary'}
-          className="w-100 mb-2"
+          className="jump-nav-section-btn w-100 mb-2 text-start justify-content-start"
           onClick={() => handleButtonClick(sectionId)}
           aria-current={isActive ? 'true' : undefined}
         >
@@ -178,7 +178,8 @@ CustomJumpNav.propTypes = {
  */
 const CustomJumpNavContainer = () => {
   const intl = useIntl();
-  const stickToTop = useWindowSize().width > breakpoints.small.minWidth;
+  // Sticky side nav only from lg (992px); below that the nav is a top strip (R1).
+  const stickToTop = useWindowSize().width >= breakpoints.large.minWidth;
   const showPreferences = useSelector(selectShowPreferences());
 
   return (

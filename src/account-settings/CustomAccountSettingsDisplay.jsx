@@ -18,32 +18,31 @@ const CustomAccountSettingsDisplay = ({
   renderConfirmationMessage,
   helpText,
 }) => (
-  <div className="d-flex custom-account-settings-display justify-content-between align-items-center">
+  <div className="custom-account-settings-display">
+    <div className="custom-field-header">
+      <h6 aria-level="3" className="form-group-label">{label}</h6>
+      {isEditable ? (
+        <div className="custom-account-settings-display-button">
+          <Button
+            variant="outline-primary"
+            size="sm"
+            onClick={handleEdit}
+            data-testid="editable-field-edit"
+            data-clicked="edit"
+          >
+            <FontAwesomeIcon className="mr-1" icon={faPencilAlt} aria-hidden="true" />
+            {intl.formatMessage(messages['account.settings.editable.field.action.edit'])}
+          </Button>
+        </div>
+      ) : null}
+    </div>
     <div className="form-group-container">
-      <div className="d-flex">
-        <h6 aria-level="3" className="form-group-label">{label}</h6>
-      </div>
       <p data-hj-suppress className={`form-group-value form-group-value-text ${classNames('text-truncate', { 'grayed-out': isGrayedOut })}`}>
         {renderValue(value)}
       </p>
       <p className="form-group-help-text">
         {renderConfirmationMessage() || helpText}
       </p>
-    </div>
-    <div className="d-flex align-items-center custom-account-settings-display-button">
-      {isEditable ? (
-        <Button
-          variant="outline-primary"
-          size="sm"
-          onClick={handleEdit}
-          className="ml-3"
-          data-testid="editable-field-edit"
-          data-clicked="edit"
-        >
-          <FontAwesomeIcon className="mr-1" icon={faPencilAlt} aria-hidden="true" />
-          {intl.formatMessage(messages['account.settings.editable.field.action.edit'])}
-        </Button>
-      ) : null}
     </div>
   </div>
 );

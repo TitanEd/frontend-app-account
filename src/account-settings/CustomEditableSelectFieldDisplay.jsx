@@ -18,32 +18,31 @@ const CustomEditableSelectFieldDisplay = ({
   renderConfirmationMessage,
   helpText,
 }) => (
-  <div className="d-flex justify-content-between align-items-center custom-editable-select-field">
-    <div>
-      <div className="d-flex">
-        <h6 aria-level="3" className="form-group-label">{label}</h6>
-      </div>
-      <p data-hj-suppress className={`form-group-value ${classNames('text-truncate', { 'grayed-out': isGrayedOut })}`}>
+  <div className="custom-editable-select-field">
+    <div className="custom-field-header">
+      <h6 aria-level="3" className="form-group-label">{label}</h6>
+      {isEditable ? (
+        <div className="custom-editable-select-field-button">
+          <Button
+            variant="outline-primary"
+            size="sm"
+            onClick={handleEdit}
+            data-testid="editable-field-edit"
+            data-clicked="edit"
+          >
+            <FontAwesomeIcon className="mr-1" icon={faPencilAlt} aria-hidden="true" />
+            {intl.formatMessage(messages['account.settings.editable.field.action.edit'])}
+          </Button>
+        </div>
+      ) : null}
+    </div>
+    <div className="form-group-container">
+      <p data-hj-suppress className={`form-group-value form-group-value-text ${classNames('text-truncate', { 'grayed-out': isGrayedOut })}`}>
         {renderValue(value)}
       </p>
-      <p className="small text-muted mt-n2">
+      <p className="form-group-help-text">
         {renderConfirmationMessage() || helpText}
       </p>
-    </div>
-    <div className="d-flex align-items-center custom-editable-select-field-button">
-      {isEditable ? (
-        <Button
-          variant="outline-primary"
-          size="sm"
-          onClick={handleEdit}
-          className="ml-3"
-          data-testid="editable-field-edit"
-          data-clicked="edit"
-        >
-          <FontAwesomeIcon className="mr-1" icon={faPencilAlt} aria-hidden="true" />
-          {intl.formatMessage(messages['account.settings.editable.field.action.edit'])}
-        </Button>
-      ) : null}
     </div>
   </div>
 );
