@@ -15,30 +15,29 @@ const CustomEmailFieldDisplay = ({
   renderConfirmationMessage,
   helpText,
 }) => (
-  <div className="d-flex justify-content-between align-items-center custom-email-field-display">
-    <div>
-      <div className="d-flex">
-        <h6 aria-level="3" className="form-group-label">{label}</h6>
-      </div>
-      <p data-hj-suppress className="form-group-value">
+  <div className="custom-email-field-display">
+    <div className="custom-field-header">
+      <h6 aria-level="3" className="form-group-label">{label}</h6>
+      {isEditable ? (
+        <div className="custom-email-field-display-button">
+          <Button
+            variant="outline-primary"
+            size="sm"
+            onClick={handleEdit}
+            data-testid="editable-field-edit"
+            data-clicked="edit"
+          >
+            <FontAwesomeIcon className="mr-1" icon={faPencilAlt} aria-hidden="true" />
+            {intl.formatMessage(messages['account.settings.editable.field.action.edit'])}
+          </Button>
+        </div>
+      ) : null}
+    </div>
+    <div className="form-group-container">
+      <p data-hj-suppress className="form-group-value form-group-value-text">
         {renderValue()}
       </p>
-      {renderConfirmationMessage() || <p className="small text-muted mt-n2">{helpText}</p>}
-    </div>
-    <div className="d-flex align-items-center custom-email-field-display-button">
-      {isEditable ? (
-        <Button
-          variant="outline-primary"
-          size="sm"
-          onClick={handleEdit}
-          className="ml-3"
-          data-testid="editable-field-edit"
-          data-clicked="edit"
-        >
-          <FontAwesomeIcon className="mr-1" icon={faPencilAlt} aria-hidden="true" />
-          {intl.formatMessage(messages['account.settings.editable.field.action.edit'])}
-        </Button>
-      ) : null}
+      {renderConfirmationMessage() || <p className="form-group-help-text">{helpText}</p>}
     </div>
   </div>
 );

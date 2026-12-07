@@ -8,7 +8,7 @@ $tels-custom-header-height: 6.25rem; // 100px
 
 html,
 body {
-  overflow: hidden !important;
+  overflow: hidden;
 }
 
 html body {
@@ -97,17 +97,23 @@ html body {
   background-color: var(--pgn-color-gray-500);
 }
 
-/* Responsive: stack jump-nav above content on small screens (Bootstrap cols
-   already collapse; ensure sticky jump-nav does not trap focus off-screen).
-   767.98px = just under --pgn-size-breakpoint-md (768px); custom props
+/* R1: below lg (992px) jump-nav is a full-width strip above content — never sticky
+   side column. 991.98px = just under --pgn-size-breakpoint-lg; custom props
    cannot be used in @media queries. */
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .tels-custom-account {
     .page__account-settings {
+      .account-settings-jump-nav-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+        width: 100%;
+        margin-bottom: var(--pgn-spacing-spacer-3, 1rem);
+      }
+
       .jump-nav,
       .jump-nav-sm {
-        position: static !important;
-        margin-bottom: var(--pgn-spacing-spacer-3, 1rem);
+        position: static;
+        margin-bottom: 0;
       }
     }
   }

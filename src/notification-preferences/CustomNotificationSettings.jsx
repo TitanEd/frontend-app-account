@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 
+import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { Hyperlink } from '@openedx/paragon';
 
@@ -29,7 +30,7 @@ const CustomNotificationSettings = () => {
         <p className="notification-section-description">
           {intl.formatMessage(messages.notificationPreferenceGuideBody)}
           <Hyperlink
-            destination="https://edx.readthedocs.io/projects/open-edx-learner-guide/en/latest/sfd_notifications/index.html"
+            destination={getConfig().LEARNER_FEEDBACK_URL || getConfig().SUPPORT_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-decoration-underline ml-1"

@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import React, { useContext, useEffect, useState } from 'react';
 
 import { Spinner } from '@openedx/paragon';
@@ -6,7 +5,7 @@ import {
   Assignment, Calendar, EmojiEvents, Home, LmsBook, VideoCall,
 } from '@openedx/paragon/icons';
 import {
-  Outlet, Route, Routes, useLocation,
+  Navigate, Outlet, Route, Routes, useLocation,
 } from 'react-router-dom';
 // Installed from package.json. Run npm install before lint/build if this stays unresolved.
 // eslint-disable-next-line import/no-unresolved
@@ -15,6 +14,7 @@ import { MainHeader, Sidebar, SidebarProvider } from 'titaned-frontend-library';
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { useIntl } from '@edx/frontend-platform/i18n';
+import { logError } from '@edx/frontend-platform/logging';
 import { AppContext } from '@edx/frontend-platform/react';
 
 import { NotFoundPage } from './account-settings';
@@ -54,7 +54,7 @@ const fetchNavigationItems = async () => {
     }
     return response.data;
   } catch (error) {
-    console.warn('Failed to fetch navigation items, using defaults:', error);
+    logError(error);
     return DEFAULT_MENU_CONFIG;
   }
 };
@@ -126,7 +126,7 @@ const CustomLayoutShell = () => {
         );
         if (response.data) { setUserMenuItemsFromAPI(response.data); }
       } catch (err) {
-        console.error('Failed to load user menu from API', err);
+        logError(err);
         setUserMenuItemsFromAPI({});
       }
     };
@@ -175,6 +175,22 @@ const CustomLayoutShell = () => {
   const handleNavigate = (path) => {
     window.location.href = getLearnerDashboardUrl(path);
   };
+
+  // /notifications used to be its own page; preferences now live at /#notifications.
+  // AppProvider's BrowserRouter uses basename PUBLIC_PATH (/account), so the
+  // location pathname here is "/notifications" (not "/account/notifications").
+  // A dedicated <Route path="/notifications" element={<Navigate ... />} /> only
+  // filled <Outlet /> with null (Navigate renders nothing) and never applied the
+  // redirect in this nested Routes tree, leaving a blank page. Intercept here
+  // instead so the shell itself redirects before rendering the layout.
+  if (location.pathname.endsWith('/notifications')) {
+    return (
+      <Navigate
+        to={{ pathname: '/', hash: '#notifications' }}
+        replace
+      />
+    );
+  }
 
   return (
     <div className={`app-container ${CUSTOM_UI_CLASS}`}>
@@ -226,6 +242,7 @@ const CustomLayoutShell = () => {
 };
 
 // Same routes as src/index.jsx, rendered in the custom shell with the custom pages.
+// Notifications preferences live as #notifications on / (see CustomLayoutShell).
 const CustomLayout = () => (
   <Routes>
     <Route element={<CustomLayoutShell />}>

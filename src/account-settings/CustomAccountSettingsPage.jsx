@@ -91,12 +91,22 @@ class CustomAccountSettingsPage extends React.Component {
     if (prevProps.loading && !prevProps.loaded && this.props.loaded) {
       const locationHash = global.location.hash;
       // Check for the locationHash in the URL and then scroll to it if it is in the
-      // NavLinks list
+      // NavLinks list. Shell scroll lives on .main-content, not the window.
       if (typeof locationHash !== 'string') {
         return;
       }
       if (Object.keys(this.navLinkRefs).includes(locationHash) && this.navLinkRefs[locationHash].current) {
-        window.scrollTo(0, this.navLinkRefs[locationHash].current.offsetTop);
+        const element = this.navLinkRefs[locationHash].current;
+        const mainContent = document.querySelector('.main-content');
+        const scrollOffset = 20;
+        if (mainContent) {
+          mainContent.scrollTo({
+            top: Math.max(0, element.offsetTop - scrollOffset),
+            behavior: 'smooth',
+          });
+        } else {
+          window.scrollTo(0, element.offsetTop);
+        }
       }
     }
   }
@@ -878,10 +888,11 @@ class CustomAccountSettingsPage extends React.Component {
         </h1>
         <div>
           <div className="row">
-            <div className="col-md-2">
+            {/* Side column from lg (992px) up only — below that jump-nav is a full-width strip (R1). */}
+            <div className="col-12 col-lg-auto account-settings-jump-nav-col">
               <CustomJumpNavContainer />
             </div>
-            <div className="col-md-10">
+            <div className="col-12 col-lg account-settings-content-col">
               {loading ? this.renderLoading() : null}
               {loaded ? this.renderContent() : null}
               {loadingError ? this.renderError() : null}
